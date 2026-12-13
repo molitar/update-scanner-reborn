@@ -220,6 +220,10 @@ the wiki page
 - Firefox desktop 140 or newer.
 - Manifest V2.
 - Uses the `bookmarks` permission, only to keep the automatic backup described above.
+- Uses the `cookies` permission only for **Keep site state**, a per-page option that is
+  off by default: for the pages where you switch it on, the site's cookies and stored
+  values are kept in the add-on's own storage and put back if the browser clears them.
+  Nothing is sent anywhere.
 
 ## Source code
 

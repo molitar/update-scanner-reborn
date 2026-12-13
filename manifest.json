@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Update Scanner Reborn",
   "short_name": "Updatescan",
-  "version": "5.3.0.119",
+  "version": "5.3.0.184",
   "description": "Monitor website changes with intelligent scanning, JavaScript rendering, improved snapshots, visual highlighting, and configurable notifications.",
   "browser_specific_settings": {
     "gecko": {
@@ -23,6 +23,7 @@
     "<all_urls>",
     "alarms",
     "bookmarks",
+    "cookies",
     "notifications",
     "storage",
     "tabs",
@@ -73,7 +74,13 @@
       ],
       "run_at": "document_start",
       "all_frames": false
+    },
+    {
+      "matches": ["<all_urls>"],
+      "all_frames": false,
+      "run_at": "document_idle",
+      "js": ["lib/cookies/site_storage_reporter.js"]
     }
   ],
-  "version_name": "5.3.0 build 119"
+  "version_name": "5.3.0 build 184"
 }

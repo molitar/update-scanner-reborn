@@ -873,3 +873,54 @@ button.danger:disabled {
 #delete-all-dialog .hidden {
   display: none;
 }
+
+/* Scan error: link and copyable details under the title */
+#error-details-link {
+  color: #0060df;
+  cursor: pointer;
+}
+
+#error-details {
+  margin-top: 6px;
+  padding: 8px;
+  max-width: 900px;
+  border: 1px solid #d7d7db;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+}
+
+#error-details pre {
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  font-size: 12px;
+}
+
+/* Scan log box (same look as the error details) */
+#scan-log-link {
+  color: #0060df;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.details-box {
+  margin-top: 6px;
+  padding: 8px;
+  max-width: 1100px;
+  max-height: 420px;
+  overflow: auto;
+  border: 1px solid #d7d7db;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+}
+
+.details-box pre {
+  margin: 0 0 8px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  font-size: 11px;
+}

@@ -1,3 +1,25 @@
+#scan-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #d7d7db;
+  font-size: 12px;
+}
+
+#scan-controls button {
+  margin: 0;
+  padding: 2px 8px;
+  min-height: 24px;
+  font-size: 12px;
+}
+
+#scan-pause-note {
+  color: #b36200;
+  font-weight: bold;
+}
+
 #tree {
   font-weight: normal;
 }

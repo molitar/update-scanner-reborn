@@ -78,6 +78,8 @@
           title="Select the part inside, toward what you clicked (Down arrow)">&#9660; Down</button>
         <button id="pick-add" class="browser-style default"
           title="Add the outlined part to the ignore list and pick another (Enter)">Add &amp; Next</button>
+        <button type="button" id="pick-similar" class="browser-style" title="Preview a stable selector matching repeated elements, then confirm to add one reusable rule.">Duplicate to Similar Elements</button>
+        <button type="button" id="pick-cancel" class="browser-style" title="Cancel preview, or exit and discard changes made during this picker session">Cancel</button>
         <button id="pick-done" class="browser-style"
           title="Add any part still outlined, save and leave the picker (Escape leaves without adding)">Finish</button>
         <button id="pick-undo" class="browser-style"
@@ -224,6 +226,17 @@
         </div>
         <output id="usr-dynamic-scan-max-value" for="usr-dynamic-scan-max">25 seconds (default)</output>
         <p>Automatic tries Standard, then Dynamic for up to this duration, then Popup if needed. Successful scans finish early. This is a global setting; existing site mode overrides are preserved.</p>
+      </fieldset>
+      <fieldset id="keepSiteStateFieldset">
+        <legend>Login / age-gate state:</legend>
+        <div id="keep-site-state-row" class="switch-row">
+          <label class="switch" for="keep-site-state">
+            <input type="checkbox" id="keep-site-state" name="keep-site-state" role="switch">
+            <span class="switch-track"></span>
+          </label>
+          <label for="keep-site-state" class="switch-text">Keep this site's cookies and local data alive</label>
+        </div>
+        <p class="field-help">Turn this on if the site keeps forgetting you (an age-gate, login, or "remember me" that resets whenever the browser's cookies or site data are cleared). Update Scanner remembers the site's current cookies AND whatever it stores in the browser's localStorage, and quietly puts both back if they go missing - immediately during normal browsing, and also before each scan of this link.</p>
       </fieldset>
       <fieldset id="notificationFieldset">
         <legend>Notifications:</legend>

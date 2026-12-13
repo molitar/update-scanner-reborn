@@ -8,16 +8,19 @@ async function load() {
   const result = await browser.storage.local.get('ursLastPassCapture');
   record = result.ursLastPassCapture || null;
   root.replaceChildren();
-  if (!record) { root.textContent = 'No captures yet. Enable the test checkbox and run Dynamic.'; return; }
+  if (!record) { root.textContent = 'No captures yet. Enable the test checkbox and run a Dynamic or Popup scan.'; return; }
   const summary = document.createElement('pre');
   summary.textContent = JSON.stringify({url: record.url, mode: record.mode,
     status: record.status, startedAt: new Date(record.startedAt).toISOString(),
     passes: (record.passes || []).length}, null, 2);
   root.append(summary);
-  for (const pass of (record.passes || [])) {
+  // Number the passes that were captured (a scan can skip a planned pass, so
+  // its own pass/expected numbers can read "4/4" after three passes).
+  const passList = record.passes || [];
+  for (const [passIndex, pass] of passList.entries()) {
     const block = document.createElement('section'); block.className = 'pass';
     const title = document.createElement('h2');
-    title.textContent = `Pass ${pass.pass}/${pass.expected} — ${pass.note || (pass.covered ? 'Completed' : 'Incomplete')}`;
+    title.textContent = `Pass ${passIndex + 1}/${passList.length} — ${pass.note || (pass.covered ? 'Completed' : 'Incomplete')}`;
     block.append(title);
     const metadata = document.createElement('pre');
     metadata.textContent = JSON.stringify({at:pass.at, ...(pass.state || {}),
@@ -27,6 +30,17 @@ async function load() {
     if (pass.captureError || pass.exportError) metadata.classList.add('error');
     const shots = segments(pass);
     if (!shots.length) {const p=document.createElement('p');p.textContent='No screenshots available for this pass.';block.append(p);}
+    // URS_DIAG_FULL_STITCH_V1: stitched pieces are shown touching, as one picture of the page.
+    if (shots.length && shots[0].stitched) {
+      const info=document.createElement('p');info.className='meta';
+      info.textContent=`Full page picture (${pass.captureMethod || 'scroll screenshots'}): ${shots.length} piece(s), page 0-${pass.stitchedTo || 0}px of ${pass.state?.height || '?'}px. Save: `;
+      shots.forEach((shot,i)=>{const a=document.createElement('a');a.href=shot.screenshot;
+        a.download=`URS-pass-${pass.pass}-page-${i+1}.jpg`;a.textContent=`piece ${i+1}`;info.append(a,' ');});
+      const stitch=document.createElement('div');stitch.className='stitch';
+      for (const [i,shot] of shots.entries()) {const img=document.createElement('img');img.src=shot.screenshot;
+        img.title=`Piece ${i+1}: page ${shot.y}-${shot.y+(shot.h||0)}px`;img.alt=img.title;stitch.append(img);}
+      block.append(info,stitch);root.append(block);continue;
+    }
     shots.forEach((shot, i) => {
       const wrap=document.createElement('div'); wrap.className='segment';
       const label=document.createElement('p');label.className='meta';
@@ -63,6 +77,6 @@ document.getElementById('html-export').addEventListener('click',()=>{
   const results=content.querySelector('#results');
   if (results) results.replaceWith(root.cloneNode(true));
   const html='<!doctype html>\n'+content.outerHTML;
-  downloadBlob(new Blob([html],{type:'text/html;charset=utf-8'}), 'URS-Dynamic-Visual-Report.html');
+  downloadBlob(new Blob([html],{type:'text/html;charset=utf-8'}), `URS-${String(record.mode || 'Dynamic').replace(/^Automatic\s+/, '').replace(/[^A-Za-z]+/g, '-')}-Visual-Report.html`);
 });
 load().catch(e=>root.textContent=String(e));
